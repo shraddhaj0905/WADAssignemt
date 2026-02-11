@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>College News</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            padding: 20px;
+        }
+
+        .news-container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .news-box {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .news-title {
+            font-weight: bold;
+        }
+
+        .news-date {
+            font-size: 12px;
+            color: gray;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="news-container">
+    <h2>College News</h2>
+
+    <!-- 🔥 Latest News Section -->
+    <h3>📰 Latest News</h3>
+    <div id="latestNews"></div>
+
+    <!-- 📚 All News Section -->
+    <h3>📌 All News</h3>
+    <div id="newsList"></div>
+</div>
+
+<script>
+let newsList = JSON.parse(localStorage.getItem("collegeNews")) || [];
+
+let latestContainer = document.getElementById("latestNews");
+let allContainer = document.getElementById("newsList");
+
+if (newsList.length === 0) {
+    latestContainer.innerHTML = "<p>No latest news</p>";
+    allContainer.innerHTML = "<p>No news available</p>";
+} else {
+
+    // 🔥 Sort news by date (newest first)
+    newsList.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    // 🔥 Take top 3 as latest news
+    let latestNews = newsList.slice(0, 3);
+
+    // Show Latest News
+    latestNews.forEach(n => {
+        latestContainer.innerHTML += `
+            <div class="news-box" style="border-left: 4px solid #007bff;">
+                <div class="news-title">${n.title}</div>
+                <div class="news-date">${n.date}</div>
+                <p>${n.desc}</p>
+                <a href="${n.link}" target="_blank">View Details</a>
+            </div>
+        `;
+    });
+
+    // Show All News
+    newsList.forEach(n => {
+        allContainer.innerHTML += `
+            <div class="news-box">
+                <div class="news-title">${n.title}</div>
+                <div class="news-date">${n.date}</div>
+                <p>${n.desc}</p>
+                <a href="${n.link}" target="_blank">View Details</a>
+            </div>
+        `;
+    });
+}
+</script>
+
+</body>
+
+</html>

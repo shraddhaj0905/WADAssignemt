@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add College News</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        width: 400px;
+        margin: 60px auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 12px;
+        font-size: 14px;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 9px;
+        margin-top: 5px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #007bff;
+        outline: none;
+    }
+
+    textarea {
+        resize: none;
+    }
+
+    button {
+        margin-top: 18px;
+        width: 100%;
+        padding: 10px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Add College News</h2>
+
+    <label>Subject</label>
+    <input type="text" id="title">
+
+    <label>Date</label>
+    <input type="date" id="date">
+
+    <label>News Link</label>
+    <input type="url" id="link">
+
+    <label>Description</label>
+    <textarea rows="4" id="desc"></textarea>
+
+    <button onclick="addNews()">Add News</button>
+</div>
+
+<script>
+function addNews() {
+    let news = {
+        title: document.getElementById("title").value,
+        date: document.getElementById("date").value,
+        link: document.getElementById("link").value,
+        desc: document.getElementById("desc").value
+    };
+
+    let newsList = JSON.parse(localStorage.getItem("collegeNews")) || [];
+    newsList.unshift(news);
+    localStorage.setItem("collegeNews", JSON.stringify(newsList));
+
+    
+}
+</script>
+
+</body>
+</html>
